@@ -1,0 +1,13 @@
+# Telegram Bot Token
+BOT_TOKEN=your_bot_token_here
+
+# Webhook URL
+WEBHOOK_URL=http://your_server_ip:8080/webhook/
+
+# Server configuration
+HOST=0.0.0.0
+PORT=8080
+
+# Logging
+LOG_LEVEL=INFO
+LOG_FILE=bot.log
