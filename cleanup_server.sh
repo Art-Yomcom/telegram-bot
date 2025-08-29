@@ -85,11 +85,13 @@ log_message "Очистка cron..."
 sudo rm -f /etc/cron.daily/* /etc/cron.hourly/* /etc/cron.monthly/* /etc/cron.weekly/*
 sudo crontab -r 2>/dev/null || true
 
-# 11. Сброс firewall
-log_message "Сброс firewall..."
+# 11. Настройка firewall для polling версии
+log_message "Настройка firewall для polling версии..."
 sudo ufw --force reset
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw enable
 
 # 12. Очистка DNS
 log_message "Очистка DNS..."
@@ -137,11 +139,18 @@ echo ""
 echo "Использование памяти:"
 free -h
 echo ""
+echo "Статус firewall (polling версия):"
+sudo ufw status
+echo ""
 echo "Запущенные сервисы:"
 systemctl list-units --type=service --state=running | head -20
 
 echo ""
 echo "=== ОЧИСТКА ЗАВЕРШЕНА ==="
+echo "✅ Сервер готов для развертывания polling версии бота!"
+echo "✅ Firewall настроен для безопасности (только исходящие соединения)"
+echo "✅ Порт 8080 НЕ открыт (не нужен для polling)"
+echo ""
 echo "Рекомендуется перезагрузить сервер: sudo reboot"
 echo ""
 read -p "Перезагрузить сервер сейчас? (y/N): " -n 1 -r
